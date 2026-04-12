@@ -2,37 +2,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Send TikTok Coins - Portrait 9:16</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Send TikTok Coins</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root { --tiktok-red: #fe2c55; --bg-grey: #f8f8f8; --text-black: #161823; --coin-gold: #ffbc00; --green-success: #62d49b; }
+        
         * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
-        body { background-color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
-
-        /* BINGKAI UTAMA: Rasio Portrait 9:16 */
-        .iphone {
-            width: 360px; /* Lebar standar */
-            height: 640px; /* Tinggi disesuaikan ke rasio 9:16 */
-            background: #fff; 
-            border-radius: 12px; /* Sedikit lengkungan agar elegan */
-            position: relative; 
-            overflow: hidden; 
-            border: 6px solid #1a1a1a;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.5); 
+        
+        body { 
+            background-color: #fff; 
             display: flex; 
-            flex-direction: column;
+            justify-content: center; 
+            min-height: 100vh; 
+            overflow: hidden; 
         }
 
-        /* --- SISA CSS TETAP --- */
+        /* PERBAIKAN: Menghilangkan ukuran fixed (px) agar otomatis Full Screen di APK */
+        .iphone {
+            width: 100%; 
+            max-width: 500px; 
+            height: 100vh; 
+            background: #fff; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column;
+            border: none; /* Menghapus border tebal agar pas di layar */
+            box-shadow: none;
+        }
+
         .header { 
-            padding: 40px 20px 12px; 
+            padding: 50px 20px 12px; /* Ditambah agar tidak tertutup notch kamera HP */
             display: flex; 
             align-items: center; 
             border-bottom: 1px solid #f2f2f2; 
             background: #fff; 
             z-index: 10; 
         }
+        
         .back-btn { font-size: 28px; cursor: pointer; margin-right: 15px; }
         .header-title { font-size: 17px; font-weight: 700; flex: 1; text-align: center; margin-right: 40px; }
 
@@ -43,7 +50,7 @@
         }
         .main-content::-webkit-scrollbar { display: none; }
 
-        .section-title { padding: 15px 20px 8px; font-size: 13px; font-weight: 700; color: #161823; }
+        .section-title { padding: 15px 20px 8px; font-size: 13px; font-weight: 700; color: #161823; text-transform: uppercase; }
 
         .card-input { margin: 0 20px 10px; position: relative; }
         .card-input input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1.5px solid #eee; font-size: 14px; outline: none; background: #f9f9f9; }
@@ -72,7 +79,13 @@
         .custom-box { margin: 0 20px 20px; display: none; animation: fadeIn 0.3s; }
         .custom-box input { width: 100%; padding: 10px; border-radius: 8px; border: 1.5px solid var(--tiktok-red); outline: none; font-weight: 700; text-align: center; }
 
-        .footer { padding: 15px 20px 25px; border-top: 1px solid #f2f2f2; background: #fff; margin-top: auto; }
+        .footer { 
+            padding: 15px 20px 25px; 
+            border-top: 1px solid #f2f2f2; 
+            background: #fff; 
+            margin-top: auto;
+            padding-bottom: calc(20px + env(safe-area-inset-bottom)); /* Menghindari navigation bar HP */
+        }
         .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .btn-send { width: 100%; background: var(--tiktok-red); color: #fff; border: none; padding: 14px; border-radius: 100px; font-weight: 700; font-size: 15px; cursor: pointer; opacity: 0.5; transition: 0.3s; }
         .btn-send.active { opacity: 1; }
@@ -95,7 +108,7 @@
         
         .processed-notice { 
             background: #f1f6f9; color: #7d8ea3; font-size: 11px; padding: 12px; 
-            border-radius: 10px; line-height: 1.4; margin: 15px 0 20px; border: 0.5px solid #e1e8ed; 
+            border-radius: 100px; line-height: 1.4; margin: 15px 0 20px; border: 0.5px solid #e1e8ed; 
         }
         .notice-red { color: #fe2c55; }
         .notice-green { color: #20b374; font-weight: 700; }
